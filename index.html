@@ -1,1619 +1,237 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔧 Dayden Vitali | Mécanicien Expert</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff6b00;
-            --secondary: #ffa500;
-            --dark: #0a0a0a;
-            --grey: #1a1a1a;
-            --grey-light: #2a2a2a;
-            --metal: #c0c0c0;
-            --gold: #ffd700;
-            --light: #f4f4f4;
-            --oil-black: #1c1c1c;
-            --engine-red: #d32f2f;
-            --gradient-fire: linear-gradient(135deg, #ff6b00 0%, #ff3d00 50%, #ffa500 100%);
-            --gradient-metal: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 50%, #0a0a0a 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: var(--dark);
-            color: var(--light);
-            font-family: 'Segoe UI', 'Orbitron', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Grille hexagonale de fond */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 107, 0, 0.03) 2px, rgba(255, 107, 0, 0.03) 4px),
-                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 107, 0, 0.03) 2px, rgba(255, 107, 0, 0.03) 4px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* Scrollbar personnalisée style métallique */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--grey);
-            border-left: 2px solid var(--primary);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--gradient-fire);
-            border-radius: 0;
-            border: 2px solid var(--dark);
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--secondary);
-        }
-
-        /* Engrenages animés en arrière-plan */
-        .gear-bg {
-            position: fixed;
-            opacity: 0.03;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .gear-1 {
-            top: 10%;
-            left: 5%;
-            font-size: 150px;
-            animation: rotateGear 20s linear infinite;
-        }
-
-        .gear-2 {
-            top: 60%;
-            right: 10%;
-            font-size: 200px;
-            animation: rotateGearReverse 15s linear infinite;
-        }
-
-        .gear-3 {
-            bottom: 15%;
-            left: 15%;
-            font-size: 120px;
-            animation: rotateGear 25s linear infinite;
-        }
-
-        @keyframes rotateGear {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes rotateGearReverse {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-        }
-
-        /* Navigation style tableau de bord */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 10, 10, 0.98);
-            backdrop-filter: blur(15px);
-            z-index: 1000;
-            padding: 20px 0;
-            border-bottom: 3px solid var(--primary);
-            box-shadow: 0 0 30px rgba(255, 107, 0, 0.3);
-            transform: translateY(-100%);
-            animation: slideDown 0.8s forwards 0.3s;
-        }
-
-        @keyframes slideDown {
-            to { transform: translateY(0); }
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            list-style: none;
-            position: relative;
-        }
-
-        nav a {
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-            transition: all 0.3s;
-            position: relative;
-            padding: 10px 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        nav a::before {
-            content: '⬢';
-            color: var(--primary);
-            font-size: 1.2rem;
-            transition: all 0.3s;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 3px;
-            background: var(--gradient-fire);
-            transition: all 0.3s;
-            transform: translateX(-50%);
-        }
-
-        nav a:hover {
-            color: var(--primary);
-            text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
-        }
-
-        nav a:hover::before {
-            transform: rotate(90deg) scale(1.2);
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section - Style Garage Industriel */
-        header {
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.7)), 
-                        url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border-bottom: 5px solid var(--primary);
-        }
-
-        /* Effet de balayage style scanner */
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 3px,
-                rgba(255, 107, 0, 0.05) 3px,
-                rgba(255, 107, 0, 0.05) 6px
-            );
-            animation: scanline 10s linear infinite;
-        }
-
-        @keyframes scanline {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(100%); }
-        }
-
-        /* Étincelles animées */
-        .spark {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: var(--secondary);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--secondary);
-            animation: sparkle 3s infinite;
-        }
-
-        .spark:nth-child(1) { top: 20%; left: 30%; animation-delay: 0s; }
-        .spark:nth-child(2) { top: 40%; right: 25%; animation-delay: 1s; }
-        .spark:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 2s; }
-
-        @keyframes sparkle {
-            0%, 100% { opacity: 0; transform: scale(0); }
-            50% { opacity: 1; transform: scale(1.5); }
-        }
-
-        .hero-content {
-            z-index: 10;
-            opacity: 0;
-            animation: fadeInUp 1.2s forwards 0.5s;
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            from {
-                transform: translateY(50px);
-            }
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: var(--gradient-fire);
-            color: white;
-            padding: 8px 25px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4); }
-            50% { transform: scale(1.05); box-shadow: 0 5px 30px rgba(255, 107, 0, 0.6); }
-        }
-
-        .hero-title {
-            font-size: 6rem;
-            text-transform: uppercase;
-            letter-spacing: 15px;
-            margin-bottom: 20px;
-            background: var(--gradient-fire);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 900;
-            text-shadow: 0 0 50px rgba(255, 107, 0, 0.3);
-            filter: drop-shadow(0 0 20px rgba(255, 107, 0, 0.5));
-        }
-
-        .hero-subtitle {
-            font-style: italic;
-            color: var(--light);
-            font-size: 2rem;
-            margin-bottom: 30px;
-            text-shadow: 3px 3px 15px rgba(0,0,0,0.9);
-            position: relative;
-        }
-
-        .hero-subtitle::before,
-        .hero-subtitle::after {
-            content: '🔧';
-            position: absolute;
-            font-size: 1.5rem;
-            animation: rotate 3s infinite;
-        }
-
-        .hero-subtitle::before {
-            left: -60px;
-        }
-
-        .hero-subtitle::after {
-            right: -60px;
-            animation-direction: reverse;
-        }
-
-        @keyframes rotate {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(180deg); }
-        }
-
-        .hero-emojis {
-            font-size: 3rem;
-            margin: 30px 0;
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-        }
-
-        .hero-emojis span {
-            animation: bounce 2s infinite;
-            filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.5));
-        }
-
-        .hero-emojis span:nth-child(1) { animation-delay: 0s; }
-        .hero-emojis span:nth-child(2) { animation-delay: 0.2s; }
-        .hero-emojis span:nth-child(3) { animation-delay: 0.4s; }
-        .hero-emojis span:nth-child(4) { animation-delay: 0.6s; }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounceArrow 2s infinite;
-            z-index: 10;
-        }
-
-        @keyframes bounceArrow {
-            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-            40% { transform: translateX(-50%) translateY(-25px); }
-            60% { transform: translateX(-50%) translateY(-15px); }
-        }
-
-        .scroll-indicator i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            filter: drop-shadow(0 0 10px var(--primary));
-        }
-
-        /* Compteur de performances style tableau de bord */
-        .stats-banner {
-            background: var(--gradient-metal);
-            padding: 60px 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            text-align: center;
-            border-top: 5px solid var(--primary);
-            border-bottom: 5px solid var(--primary);
-            position: relative;
-            z-index: 10;
-            box-shadow: inset 0 0 50px rgba(255, 107, 0, 0.1);
-        }
-
-        .stat-item {
-            position: relative;
-            opacity: 0;
-            animation: fadeIn 1s forwards;
-            padding: 30px;
-            background: rgba(255, 107, 0, 0.05);
-            border: 2px solid rgba(255, 107, 0, 0.2);
-            border-radius: 15px;
-            transition: all 0.3s;
-        }
-
-        .stat-item:hover {
-            background: rgba(255, 107, 0, 0.1);
-            border-color: var(--primary);
-            transform: translateY(-10px);
-            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.3);
-        }
-
-        .stat-item:nth-child(1) { animation-delay: 0.2s; }
-        .stat-item:nth-child(2) { animation-delay: 0.4s; }
-        .stat-item:nth-child(3) { animation-delay: 0.6s; }
-        .stat-item:nth-child(4) { animation-delay: 0.8s; }
-
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
-
-        .stat-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            filter: drop-shadow(0 0 10px var(--primary));
-        }
-
-        .stat-number {
-            font-size: 4rem;
-            font-weight: 900;
-            background: var(--gradient-fire);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1;
-            margin: 10px 0;
-        }
-
-        .stat-label {
-            color: rgba(255,255,255,0.8);
-            text-transform: uppercase;
-            font-size: 1rem;
-            letter-spacing: 3px;
-            font-weight: 600;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1400px;
-            margin: auto;
-            padding: 100px 40px;
-            position: relative;
-            z-index: 10;
-        }
-
-        section {
-            margin-bottom: 150px;
-            opacity: 0;
-            transform: translateY(50px);
-            animation: sectionFadeIn 1s forwards;
-        }
-
-        @keyframes sectionFadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        h2 {
-            font-size: 3rem;
-            text-transform: uppercase;
-            margin-bottom: 60px;
-            position: relative;
-            padding-bottom: 30px;
-            display: inline-block;
-        }
-
-        h2::before {
-            content: '⚙️ ';
-            margin-right: 15px;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--gradient-fire);
-            box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
-        }
-
-        h2 i {
-            color: var(--primary);
-            margin-right: 20px;
-            filter: drop-shadow(0 0 10px var(--primary));
-        }
-
-        /* Carte de profil style plaque métallique */
-        .profile-card {
-            background: var(--gradient-metal);
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 
-                0 20px 60px rgba(0,0,0,0.5),
-                inset 0 0 50px rgba(255, 107, 0, 0.1);
-            position: relative;
-            border: 3px solid var(--primary);
-        }
-
-        .profile-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 8px;
-            background: var(--gradient-fire);
-        }
-
-        /* Boulons décoratifs dans les coins */
-        .bolt {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: radial-gradient(circle, #888 30%, #444 100%);
-            border-radius: 50%;
-            border: 2px solid #666;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
-        }
-
-        .bolt::before {
-            content: '⊗';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #333;
-            font-size: 14px;
-        }
-
-        .bolt-tl { top: 20px; left: 20px; }
-        .bolt-tr { top: 20px; right: 20px; }
-        .bolt-bl { bottom: 20px; left: 20px; }
-        .bolt-br { bottom: 20px; right: 20px; }
-
-        .profile-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 50px;
-            padding: 70px 60px;
-        }
-
-        .info-list {
-            list-style: none;
-        }
-
-        .info-list li {
-            margin-bottom: 25px;
-            font-size: 1.15rem;
-            padding: 20px;
-            background: rgba(255, 107, 0, 0.08);
-            border-radius: 12px;
-            transition: all 0.3s;
-            border-left: 4px solid transparent;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .info-list li::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 100%;
-            background: rgba(255, 107, 0, 0.15);
-            transition: width 0.3s;
-        }
-
-        .info-list li:hover {
-            border-left-color: var(--primary);
-            transform: translateX(15px);
-            background: rgba(255, 107, 0, 0.15);
-            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.2);
-        }
-
-        .info-list li:hover::before {
-            width: 100%;
-        }
-
-        .info-list i {
-            color: var(--primary);
-            width: 35px;
-            margin-right: 15px;
-            font-size: 1.3rem;
-            filter: drop-shadow(0 0 5px var(--primary));
-        }
-
-        .profile-description {
-            line-height: 2;
-            font-size: 1.2rem;
-            color: rgba(255,255,255,0.95);
-        }
-
-        .highlight {
-            color: var(--primary);
-            font-weight: bold;
-            position: relative;
-            padding: 0 8px;
-            background: rgba(255, 107, 0, 0.15);
-            border-radius: 5px;
-        }
-
-        /* Timeline style pistons */
-        .timeline {
-            position: relative;
-            padding: 60px 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 6px;
-            background: var(--gradient-fire);
-            transform: translateX(-50%);
-            box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
-        }
-
-        .timeline-item {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            margin-bottom: 80px;
-            position: relative;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            grid-column: 1;
-            text-align: right;
-        }
-
-        .timeline-item:nth-child(even) .timeline-content {
-            grid-column: 2;
-            text-align: left;
-        }
-
-        /* Piston animé au centre */
-        .timeline-item::after {
-            content: '⚙️';
-            position: absolute;
-            left: 50%;
-            top: 30px;
-            font-size: 2rem;
-            transform: translateX(-50%);
-            background: var(--grey);
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            border: 5px solid var(--primary);
-            box-shadow: 
-                0 0 0 10px var(--dark),
-                0 0 30px rgba(255, 107, 0, 0.5);
-            transition: all 0.4s;
-            z-index: 5;
-        }
-
-        .timeline-item:hover::after {
-            transform: translateX(-50%) rotate(180deg) scale(1.2);
-            box-shadow: 
-                0 0 0 10px var(--dark),
-                0 0 50px rgba(255, 107, 0, 0.8);
-        }
-
-        .timeline-content {
-            background: var(--gradient-metal);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-            transition: all 0.4s;
-            border: 2px solid rgba(255, 107, 0, 0.3);
-            position: relative;
-        }
-
-        .timeline-content::before {
-            content: '🔩';
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            font-size: 1.5rem;
-            opacity: 0.3;
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 60px rgba(255, 107, 0, 0.3);
-            border-color: var(--primary);
-        }
-
-        .timeline-content h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .timeline-content h3 i {
-            margin-right: 10px;
-            filter: drop-shadow(0 0 10px var(--primary));
-        }
-
-        /* Cartes de méthode style outil */
-        .method-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-        }
-
-        .card {
-            background: var(--gradient-metal);
-            padding: 50px;
-            border-radius: 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 3px solid rgba(255, 107, 0, 0.2);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--gradient-fire);
-            opacity: 0;
-            transition: all 0.5s;
-        }
-
-        .card::after {
-            content: '🔧';
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 3rem;
-            opacity: 0.1;
-            transform: rotate(-15deg);
-        }
-
-        .card:hover {
-            transform: translateY(-15px) scale(1.03);
-            box-shadow: 
-                0 25px 60px rgba(255, 107, 0, 0.4),
-                inset 0 0 50px rgba(255, 107, 0, 0.1);
-            border-color: var(--primary);
-        }
-
-        .card:hover::before {
-            left: 0;
-            opacity: 0.15;
-        }
-
-        .card-icon-wrapper {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 25px;
-            background: var(--gradient-fire);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4);
-            transition: all 0.4s;
-        }
-
-        .card:hover .card-icon-wrapper {
-            transform: rotateY(360deg);
-            box-shadow: 0 15px 50px rgba(255, 107, 0, 0.6);
-        }
-
-        .card i {
-            font-size: 3rem;
-            color: white;
-        }
-
-        .card h3 {
-            font-size: 1.7rem;
-            margin-bottom: 20px;
-            color: var(--light);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .card p {
-            color: rgba(255,255,255,0.85);
-            line-height: 1.8;
-            font-size: 1.05rem;
-        }
-
-        /* Section compétences style jauge */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .skill-item {
-            background: var(--gradient-metal);
-            padding: 30px;
-            border-radius: 15px;
-            border: 2px solid rgba(255, 107, 0, 0.2);
-            transition: all 0.3s;
-        }
-
-        .skill-item:hover {
-            border-color: var(--primary);
-            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .skill-name {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .skill-name i {
-            color: var(--primary);
-            margin-right: 10px;
-        }
-
-        .skill-percentage {
-            color: var(--primary);
-            font-size: 1.3rem;
-            font-weight: 900;
-        }
-
-        .skill-bar {
-            height: 12px;
-            background: rgba(0,0,0,0.5);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
-            position: relative;
-        }
-
-        .skill-bar::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 50%;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.2), transparent);
-            border-radius: 20px;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: var(--gradient-fire);
-            border-radius: 20px;
-            transition: width 1.5s ease;
-            box-shadow: 0 0 20px rgba(255, 107, 0, 0.6);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-progress::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            animation: shimmer 2s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        /* Tableau objectifs style écran de contrôle */
-        .objectives-container {
-            background: var(--gradient-metal);
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 
-                0 25px 70px rgba(0,0,0,0.6),
-                inset 0 0 50px rgba(255, 107, 0, 0.1);
-            border: 3px solid var(--primary);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        thead {
-            background: var(--gradient-fire);
-            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4);
-        }
-
-        th {
-            padding: 30px;
-            text-align: left;
-            text-transform: uppercase;
-            font-size: 1.1rem;
-            letter-spacing: 3px;
-            font-weight: 900;
-            color: white;
-        }
-
-        th i {
-            margin-right: 10px;
-            font-size: 1.3rem;
-        }
-
-        td {
-            padding: 30px;
-            border-bottom: 2px solid rgba(255, 107, 0, 0.1);
-        }
-
-        tbody tr {
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        tbody tr::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 5px;
-            height: 0;
-            background: var(--gradient-fire);
-            transition: height 0.3s;
-        }
-
-        tbody tr:hover {
-            background: rgba(255, 107, 0, 0.12);
-            transform: scale(1.01);
-        }
-
-        tbody tr:hover::before {
-            height: 100%;
-        }
-
-        /* Contact cards style outil de garage */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 35px;
-            margin-top: 50px;
-        }
-
-        .contact-item {
-            background: var(--gradient-metal);
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.4s;
-            border: 3px solid rgba(255, 107, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-item::before {
-            content: '🔧';
-            position: absolute;
-            top: -30px;
-            right: -30px;
-            font-size: 8rem;
-            opacity: 0.05;
-            transform: rotate(45deg);
-        }
-
-        .contact-item:hover {
-            background: rgba(255, 107, 0, 0.15);
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 15px 50px rgba(255, 107, 0, 0.4);
-        }
-
-        .contact-item i {
-            font-size: 3.5rem;
-            color: var(--primary);
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 15px var(--primary));
-            transition: transform 0.3s;
-        }
-
-        .contact-item:hover i {
-            transform: scale(1.2) rotate(10deg);
-        }
-
-        .contact-item h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Footer style plaque d'immatriculation */
-        footer {
-            background: var(--gradient-metal);
-            text-align: center;
-            padding: 80px 40px;
-            border-top: 5px solid var(--primary);
-            box-shadow: 
-                inset 0 10px 30px rgba(0,0,0,0.5),
-                0 -10px 30px rgba(255, 107, 0, 0.2);
-            position: relative;
-        }
-
-        footer::before {
-            content: '🏁';
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 4rem;
-            opacity: 0.1;
-        }
-
-        .footer-content {
-            max-width: 900px;
-            margin: auto;
-            position: relative;
-            z-index: 5;
-        }
-
-        .footer-logo {
-            font-size: 2.5rem;
-            font-weight: 900;
-            background: var(--gradient-fire);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-        }
-
-        .footer-logo::before,
-        .footer-logo::after {
-            content: '⚙️';
-            font-size: 2rem;
-        }
-
-        .social-links {
-            margin: 40px 0;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-        }
-
-        .social-links a {
-            width: 60px;
-            height: 60px;
-            background: var(--gradient-fire);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.8rem;
-            transition: all 0.3s;
-            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4);
-        }
-
-        .social-links a:hover {
-            transform: translateY(-10px) rotate(360deg);
-            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.6);
-        }
-
-        footer p {
-            color: rgba(255,255,255,0.6);
-            font-size: 1rem;
-            margin: 10px 0;
-        }
-
-        /* Bouton retour en haut style bouton de démarrage */
-        .back-to-top {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            width: 60px;
-            height: 60px;
-            background: var(--gradient-fire);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.5);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 999;
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .back-to-top:hover {
-            transform: translateY(-10px) rotate(180deg);
-            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.7);
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            nav ul {
-                flex-wrap: wrap;
-                gap: 20px;
-            }
-
-            .hero-title {
-                font-size: 3rem;
-                letter-spacing: 8px;
-            }
-
-            .hero-subtitle {
-                font-size: 1.3rem;
-            }
-
-            .hero-subtitle::before,
-            .hero-subtitle::after {
-                display: none;
-            }
-
-            .profile-grid {
-                grid-template-columns: 1fr;
-                padding: 40px 30px;
-            }
-
-            .timeline::before {
-                left: 30px;
-            }
-
-            .timeline-item {
-                grid-template-columns: 1fr;
-                padding-left: 80px;
-            }
-
-            .timeline-item:nth-child(odd) .timeline-content,
-            .timeline-item:nth-child(even) .timeline-content {
-                grid-column: 1;
-                text-align: left;
-            }
-
-            .timeline-item::after {
-                left: 30px;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-
-            .stats-banner {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .method-grid,
-            .skills-container,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Projet Suisse — Rayan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --offwhite: #F9F6F1;
+    --ink: #1A1A1A;
+    --muted: #6B6B6B;
+    --border: #E4DFDA;
+    --gold: #C9993A;
+    --gold-light: #F5EDD8;
+    --green: #1A6B3C;
+    --green-light: #E8F5EE;
+    --blue: #1A3A6B;
+    --blue-light: #E8EEFF;
+    --orange-light: #FFF3E0;
+    --orange: #C05500;
+    --tag-h: 28px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--offwhite); color: var(--ink); overflow-x: hidden; }
+
+  #progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); z-index: 9999; width: 0%; transition: width 0.1s; }
+
+  nav {
+    position: fixed; top: 3px; left: 0; right: 0; z-index: 100;
+    background: rgba(26,26,26,0.97); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 58px;
+    border-bottom: 1px solid rgba(201,153,58,0.2);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: #fff; }
+  .nav-brand em { color: var(--gold); font-style: normal; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    display: flex; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 7px 12px; border-radius: 6px; transition: all 0.2s;
+  }
+  .nav-links a:hover { background: rgba(201,153,58,0.15); color: var(--gold); }
+  .nav-num { font-size: 0.65rem; background: rgba(201,153,58,0.25); color: var(--gold); width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  .hero { min-height: 100vh; background: #111; display: flex; align-items: center; padding: 58px 5% 0; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 55%, rgba(201,153,58,0.09) 0%, transparent 55%), radial-gradient(circle at 85% 20%, rgba(208,2,27,0.06) 0%, transparent 50%); }
+  .hero-cross { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: 50vw; height: 50vw; max-width: 640px; max-height: 640px; opacity: 0.035; pointer-events: none; }
+  .hero-cross::before, .hero-cross::after { content: ''; position: absolute; background: #fff; border-radius: 3px; }
+  .hero-cross::before { width: 28%; height: 100%; left: 36%; top: 0; }
+  .hero-cross::after { width: 100%; height: 28%; left: 0; top: 36%; }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 680px; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(38px); } to { opacity:1; transform:none; } }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,153,58,0.12); border: 1px solid rgba(201,153,58,0.35); color: var(--gold); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 22px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 700; line-height: 1; color: #fff; margin-bottom: 22px; }
+  .hero h1 span { color: var(--gold); display: block; }
+  .hero-desc { font-size: 1.02rem; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 520px; margin-bottom: 38px; font-weight: 300; }
+  .hero-desc strong { color: rgba(255,255,255,0.82); font-weight: 500; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); font-size: 0.82rem; padding: 8px 16px; border-radius: 100px; transition: all 0.2s; }
+  .hero-pill:hover { background: rgba(201,153,58,0.1); border-color: rgba(201,153,58,0.3); color: var(--gold); }
+
+  .scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.2); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 35px; background: linear-gradient(to bottom, transparent, rgba(201,153,58,0.5)); animation: grow 2s ease-in-out infinite; }
+  @keyframes grow { 0%,100% { height:18px; opacity:0.3; } 50% { height:40px; opacity:0.8; } }
+
+  .page { max-width: 940px; margin: 0 auto; padding: 0 5%; }
+  .section { padding: 78px 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .sec-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 46px; }
+  .sec-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700; line-height: 1; color: var(--border); flex-shrink: 0; transform: translateY(-6px); }
+  .sec-title h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 700; color: var(--ink); line-height: 1.1; margin-bottom: 4px; }
+  .sec-title p { font-size: 0.86rem; color: var(--muted); }
+
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 26px 30px; margin-bottom: 18px; transition: box-shadow 0.25s, transform 0.25s; }
+  .card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.07); transform: translateY(-2px); }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--ink); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card p { font-size: 0.92rem; line-height: 1.75; color: #3D3D3D; }
+  .card p + p { margin-top: 10px; }
+
+  .tag { display: inline-block; height: 28px; line-height: 28px; padding: 0 12px; border-radius: 6px; font-size: 0.69rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 10px; }
+  .tag-gold   { background: var(--gold-light); color: #7A5500; }
+  .tag-green  { background: var(--green-light); color: var(--green); }
+  .tag-blue   { background: var(--blue-light); color: var(--blue); }
+  .tag-orange { background: var(--orange-light); color: var(--orange); }
+  .tag-red    { background: #FEECEC; color: #C0001B; }
+
+  .alert { display: flex; gap: 14px; align-items: flex-start; padding: 17px 20px; border-radius: 12px; margin: 18px 0; font-size: 0.89rem; line-height: 1.7; }
+  .alert-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-text strong { display: block; font-size: 0.93rem; margin-bottom: 3px; }
+  .alert-info    { background: var(--blue-light); border: 1px solid #BFCFEE; color: var(--blue); }
+  .alert-success { background: var(--green-light); border: 1px solid #A8DBBA; color: var(--green); }
+  .alert-warn    { background: var(--orange-light); border: 1px solid #FFCB91; color: var(--orange); }
+  .alert-gold    { background: var(--gold-light); border: 1px solid #E4C97A; color: #7A5500; }
+
+  .price-box { background: linear-gradient(135deg, #1A1A1A 0%, #2C2016 100%); border-radius: 16px; padding: 30px 34px; margin: 22px 0; position: relative; overflow: hidden; }
+  .price-box::after { content: '🇨🇭'; position: absolute; right: 28px; top: 50%; transform: translateY(-50%); font-size: 5rem; opacity: 0.06; pointer-events: none; }
+  .price-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 5px; }
+  .price-box .pb-sub { font-size: 0.76rem; color: rgba(255,255,255,0.38); margin-bottom: 22px; }
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 11px; }
+  .pc { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 13px 15px; }
+  .pc .pc-l { font-size: 0.67rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .pc .pc-v { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: #fff; line-height: 1; }
+  .pc .pc-u { font-size: 0.7rem; color: rgba(255,255,255,0.38); margin-top: 3px; }
+  .price-note { font-size: 0.74rem; color: rgba(255,255,255,0.28); margin-top: 15px; line-height: 1.55; }
+
+  .steps { display: flex; flex-direction: column; }
+  .step { display: flex; gap: 18px; padding-bottom: 26px; }
+  .step:last-child { padding-bottom: 0; }
+  .step-spine { display: flex; flex-direction: column; align-items: center; }
+  .step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid var(--gold); }
+  .step-line { width: 2px; flex-grow: 1; background: var(--border); margin-top: 5px; min-height: 16px; }
+  .step-body { padding-top: 4px; }
+  .step-body h4 { font-weight: 600; font-size: 0.96rem; margin-bottom: 5px; color: var(--ink); }
+  .step-body p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+
+  .sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 11px; margin-top: 16px; }
+  .site-card { background: var(--offwhite); border: 1px solid var(--border); border-radius: 10px; padding: 14px 15px; transition: all 0.2s; }
+  .site-card:hover { background: var(--gold-light); border-color: var(--gold); transform: translateY(-1px); }
+  .site-card a { text-decoration: none; }
+  .sc-name { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+  .sc-desc { font-size: 0.74rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+  .sectors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 11px; margin-top: 16px; }
+  .sector { background: var(--offwhite); border: 1px solid var(--border); border-radius: 12px; padding: 16px 13px; text-align: center; transition: all 0.2s; }
+  .sector:hover { border-color: var(--gold); background: var(--gold-light); transform: translateY(-2px); }
+  .s-icon { font-size: 1.7rem; margin-bottom: 7px; display: block; }
+  .s-name { font-weight: 600; font-size: 0.82rem; color: var(--ink); }
+  .s-desc { font-size: 0.71rem; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin-top: 14px; }
+  .tbl thead tr { background: var(--ink); color: #fff; }
+  .tbl thead th { padding: 11px 15px; text-align: left; font-size: 0.73rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+  .tbl thead th:first-child { border-radius: 9px 0 0 0; }
+  .tbl thead th:last-child { border-radius: 0 9px 0 0; }
+  .tbl tbody tr { border-bottom: 1px solid var(--border); }
+  .tbl tbody tr:nth-child(even) td { background: #FAFAF8; }
+  .tbl tbody tr:last-child { border-bottom: none; }
+  .tbl td { padding: 11px 15px; line-height: 1.5; }
+  .tbl td:last-child { font-weight: 600; }
+  .tbl tr.ttotal td { background: var(--green-light) !important; font-weight: 700; color: var(--green); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .recap-box { background: linear-gradient(135deg, #0D2B1F 0%, #1A4832 100%); border-radius: 16px; padding: 30px 34px; margin-top: 22px; }
+  .recap-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 5px; }
+  .recap-box .rb-sub { font-size: 0.76rem; color: rgba(255,255,255,0.35); margin-bottom: 20px; }
+  .recap-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.88rem; color: rgba(255,255,255,0.78); }
+  .recap-row:last-child { border-bottom: none; }
+  .recap-row .rr-val { font-weight: 600; color: #fff; }
+  .recap-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+  .recap-note { font-size: 0.73rem; color: rgba(255,255,255,0.28); margin-top: 14px; line-height: 1.55; }
+
+  .r { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .r.v { opacity: 1; transform: none; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.35); text-align: center; padding: 46px 5%; font-size: 0.81rem; line-height: 1.8; }
+  footer .fl { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 4%; }
+    .nav-links a { padding: 5px 7px; font-size: 0.68rem; }
+    .nav-num { display: none; }
+    .hero { padding: 80px 5% 60px; }
+    .hero h1 { font-size: 2.6rem; }
+    .page { padding: 0 4%; }
+    .section { padding: 56px 0; }
+    .sec-num { font-size: 3.5rem; }
+    .sec-title h2 { font-size: 1.9rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .price-box { padding: 22px 20px; }
+    .price-box::after { display: none; }
+    .price-grid { grid-template-columns: 1fr 1fr; }
+    .recap-box { padding: 22px 18px; }
+    .card { padding: 18px 16px; }
+    .recap-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .recap-total { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 1rem; }
+    .tbl { font-size: 0.78rem; }
+    .tbl td, .tbl th { padding: 9px 10px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Engrenages de fond -->
-    <div class="gear-bg gear-1">⚙️</div>
-    <div class="gear-bg gear-2">⚙️</div>
-    <div class="gear-bg gear-3">⚙️</div>
+<div id="progress-bar"></div>
 
-    <nav>
-        <ul>
-            <li><a href="#about">Accueil</a></li>
-            <li><a href="#path">Parcours</a></li>
-            <li><a href="#skills">Compétences</a></li>
-            <li><a href="#philosophy">Philosophie</a></li>
-            <li><a href="#objectives">Objectifs</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<nav>
+  <div class="nav-brand">🇨🇭 Rayan &nbsp;<em>× Suisse</em></div>
+  <div class="nav-links">
+    <a href="#logement"><span class="nav-num">1</span> Logement</a>
+    <a href="#travail"><span class="nav-num">2</span> Travail</a>
+    <a href="#budget"><span class="nav-num">3</span> Budget</a>
+  </div>
+</nav>
 
-    <header>
-        <div class="spark"></div>
-        <div class="spark"></div>
-        <div class="spark"></div>
-        
-        <div class="hero-content">
-            <div class="hero-badge">🏆 Mécanicien Expert - Calabre 🏆</div>
-            <h1 class="hero-title">DAYDEN VITALI</h1>
-            <p class="hero-subtitle">« Le travail parle pour moi. »</p>
-            <div class="hero-emojis">
-                <span>🔧</span>
-                <span>⚙️</span>
-                <span>🏎️</span>
-                <span>🔥</span>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </header>
-
-    <div class="stats-banner">
-        <div class="stat-item">
-            <div class="stat-icon">🎂</div>
-            <div class="stat-number">24</div>
-            <div class="stat-label">Ans</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">🔧</div>
-            <div class="stat-number">500+</div>
-            <div class="stat-label">Réparations</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">⭐</div>
-            <div class="stat-number">100%</div>
-            <div class="stat-label">Satisfaction</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-icon">🔥</div>
-            <div class="stat-number">∞</div>
-            <div class="stat-label">Passion</div>
-        </div>
+<div class="hero">
+  <div class="hero-cross"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">🇨🇭 Guide Personnel · Projet Suisse 2025 – 2026</div>
+    <h1>Mon Parcours<span>en Suisse</span></h1>
+    <p class="hero-desc">Ce guide a été préparé pour <strong>Rayan</strong> — arrivée depuis Évian-les-Bains ou Thonon-les-Bains. Logement temporaire sans contrat, agences de placement, secteurs qui recrutent et budget du quotidien — tout est ici.</p>
+    <div class="hero-pills">
+      <div class="hero-pill">🏠 Trouver un logement</div>
+      <div class="hero-pill">💼 Agences de placement</div>
+      <div class="hero-pill">🛒 Budget alimentation</div>
+      <div class="hero-pill">⛽ Prix essence & transport</div>
     </div>
+  </div>
+  <div class="scroll-hint"><span>Défiler</span><div class="scroll-line"></div></div>
+</div>
 
-    <div class="container">
-        
-        <section id="about" class="fade-in">
-            <h2><i class="fas fa-id-badge"></i> Qui suis-je ? 🔍</h2>
-            <div class="profile-card">
-                <div class="bolt bolt-tl"></div>
-                <div class="bolt bolt-tr"></div>
-                <div class="bolt bolt-bl"></div>
-                <div class="bolt bolt-br"></div>
-                
-                <div class="profile-grid">
-                    <div>
-                        <ul class="info-list">
-                            <li><i class="fas fa-id-card"></i> <strong>Nom :</strong> Dayden Vitali</li>
-                            <li><i class="fas fa-birthday-cake"></i> <strong>Âge :</strong> 24 ans</li>
-                            <li><i class="fas fa-map-marker-alt"></i> <strong>Origine :</strong> Calabre, Italie 🇮🇹</li>
-                            <li><i class="fas fa-wrench"></i> <strong>Métier :</strong> Mécanicien Expert</li>
-                            <li><i class="fas fa-plane-departure"></i> <strong>Destination :</strong> Los Santos 🌴</li>
-                            <li><i class="fas fa-car-side"></i> <strong>Spécialité :</strong> Muscle Cars 🏎️</li>
-                            <li><i class="fas fa-heart"></i> <strong>Passion :</strong> Moteurs V8 💪</li>
-                        </ul>
-                    </div>
-                    <div class="profile-description">
-                        <p style="margin-bottom: 25px;">
-                            <strong>🔧 Né dans le cambouis.</strong> En Calabre, on ne rigole pas avec la mécanique : c'est une question d'honneur, de tradition familiale, et de fierté italienne. Chaque goutte d'huile versée, chaque boulon serré raconte une histoire.
-                        </p>
-                        <p style="margin-bottom: 25px;">
-                            <strong>👨‍🔧 Formé à l'école de la patience</strong> par son père dans le garage familial, Dayden a appris que chaque moteur raconte une histoire unique, chaque panne cache une leçon précieuse. Pour lui, <span class="highlight">comprendre le "pourquoi" 🤔</span> est infiniment plus important que le simple "comment".
-                        </p>
-                        <p>
-                            <strong>🚀 Destination Los Santos.</strong> Attiré par le rugissement des <span class="highlight">gros blocs V8 américains 🇺🇸</span> et l'opportunité de travailler sur les légendaires Muscle Cars (Mustang, Camaro, Charger, Challenger), Dayden est prêt à conquérir la côte ouest et à devenir LA référence.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="page">
 
-        <section id="path" class="fade-in">
-            <h2><i class="fas fa-road"></i> Mon Parcours 🛣️</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3><i class="fas fa-child"></i> Enfance (6-12 ans) 👶</h3>
-                        <p>Premières heures magiques dans le garage familial sous le soleil calabrais ☀️. Observer mon père travailler, apprendre à reconnaître les outils, comprendre les bases de la mécanique. Le son d'un moteur qui démarre devient ma berceuse préférée.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3><i class="fas fa-graduation-cap"></i> Adolescence (13-17 ans) 🎓</h3>
-                        <p>À 15 ans : premier moteur entièrement démonté et remonté avec succès 🎉. La passion devient une véritable obsession. Chaque week-end est consacré à l'atelier. Les autres jouent au foot, moi je joue avec les pistons.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3><i class="fas fa-certificate"></i> Professionnalisation (18-22 ans) 💼</h3>
-                        <p>Intégration dans les ateliers calabrais les plus réputés. Formation aux techniques modernes (diagnostic électronique, injection, turbos) tout en gardant l'âme de l'artisan traditionnel. Construction d'une solide réputation de minutie extrême et de perfectionnisme.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3><i class="fas fa-rocket"></i> Nouveau Chapitre (Aujourd'hui) 🌟</h3>
-                        <p>Départ pour Los Santos, la ville du soleil et des Muscle Cars 🌴🏎️. Attiré par le rugissement des V8, l'opportunité de travailler sur des légendes automobiles américaines. Un nouveau défi, une nouvelle aventure commence maintenant.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="fade-in">
-            <h2><i class="fas fa-tools"></i> Compétences Techniques ⚙️</h2>
-            <div class="skills-container">
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span><i class="fas fa-engine"></i> Moteurs V8</span>
-                        <span class="skill-percentage">95%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 95%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span><i class="fas fa-laptop-code"></i> Diagnostic Électronique</span>
-                        <span class="skill-percentage">90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span><i class="fas fa-paint-roller"></i> Restauration Complète</span>
-                        <span class="skill-percentage">92%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 92%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span><i class="fas fa-tachometer-alt"></i> Modification Performance</span>
-                        <span class="skill-percentage">88%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 88%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span><i class="fas fa-cogs"></i> Transmission & Boîte</span>
-                        <span class="skill-percentage">85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">
-                        <span><i class="fas fa-car-crash"></i> Suspension & Freinage</span>
-                        <span class="skill-percentage">87%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 87%"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="philosophy" class="fade-in">
-            <h2><i class="fas fa-brain"></i> Ma Philosophie de Travail 💡</h2>
-            <div class="method-grid">
-                <div class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-microscope"></i>
-                    </div>
-                    <h3>🔍 Précision Absolue</h3>
-                    <p>Je ne change jamais une pièce au hasard. J'observe, j'écoute les vibrations, j'analyse les symptômes. Chaque diagnostic est une enquête minutieuse pour trouver la véritable cause profonde du problème.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <h3>⏰ Patience Infinie</h3>
-                    <p>Le temps n'est rien face à la sécurité et à la perfection. S'il faut 3 heures de plus pour un réglage parfait, je les prends sans hésiter. La qualité prime sur la quantité, toujours.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-check-double"></i>
-                    </div>
-                    <h3>✅ Rigueur Sans Compromis</h3>
-                    <p>Zéro compromis, jamais. Un véhicule ne quitte pas l'atelier tant qu'il n'est pas à 100% de ses capacités. Ma réputation et la sécurité des clients en dépendent.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3>❤️ Passion Authentique</h3>
-                    <p>Ce n'est pas juste un métier, c'est une véritable vocation, un art de vivre. Chaque moteur qui tourne est une victoire, chaque client satisfait est une immense fierté personnelle.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>🤝 Respect du Client</h3>
-                    <p>Transparence totale sur toutes les interventions. Je prends le temps d'expliquer chaque problème détecté et chaque solution proposée. La confiance se mérite, elle ne se décrète pas.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-recycle"></i>
-                    </div>
-                    <h3>♻️ Qualité Durable</h3>
-                    <p>Je privilégie toujours les réparations durables aux solutions temporaires et cheap. Un travail bien fait aujourd'hui évite trois interventions demain. Économie à long terme.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="objectives" class="fade-in">
-            <h2><i class="fas fa-bullseye"></i> Mes Objectifs à Los Santos 🎯</h2>
-            <div class="objectives-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th><i class="fas fa-calendar-alt"></i> Échéance</th>
-                            <th><i class="fas fa-target"></i> Objectif Principal</th>
-                            <th><i class="fas fa-list-check"></i> Actions Clés</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="highlight">⚡ Court Terme</span><br>(0-3 mois)</td>
-                            <td>Intégrer un garage réputé et prouver ma valeur sur les premières réparations complexes. Montrer de quoi je suis capable ! 💪</td>
-                            <td>
-                                • Réussir 50+ interventions 🔧<br>
-                                • Obtenir recommandations clients ⭐<br>
-                                • Construire mon réseau pro 🤝
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="highlight">🚀 Moyen Terme</span><br>(3-12 mois)</td>
-                            <td>Devenir LA référence incontournable pour les Muscle Cars (Mustang, Camaro, Charger, Challenger). Le spécialiste V8 ! 🏎️</td>
-                            <td>
-                                • Spécialisation V8 américains 🇺🇸<br>
-                                • Restaurations complètes 🎨<br>
-                                • Réputation solide établie 🏆
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><span class="highlight">🏁 Long Terme</span><br>(1-3 ans)</td>
-                            <td>Ouvrir mon propre atelier de restauration premium et transmettre mon savoir-faire artisanal à la nouvelle génération. 🌟</td>
-                            <td>
-                                • Atelier indépendant propriétaire 🏢<br>
-                                • Formation apprentis passionnés 👨‍🎓<br>
-                                • Projets d'exception uniques 💎
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section id="contact" class="fade-in">
-            <h2><i class="fas fa-envelope"></i> Me Contacter 📞</h2>
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <h3>📍 Localisation</h3>
-                    <p>Los Santos<br>Quartier des Garages<br>🌴 Californie</p>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <h3>📱 Téléphone</h3>
-                    <p>Disponible sur demande<br>En jeu uniquement<br>☎️ RP Only</p>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-wrench"></i>
-                    <h3>🔧 Spécialités</h3>
-                    <p>Muscle Cars 🏎️<br>Moteurs V8 💪<br>Restauration 🎨</p>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-clock"></i>
-                    <h3>⏰ Disponibilité</h3>
-                    <p>À la recherche d'un garage<br>Prêt à commencer<br>🚀 Immédiatement</p>
-                </div>
-            </div>
-        </section>
-
+<section class="section" id="logement">
+  <div class="sec-head r">
+    <div class="sec-num">01</div>
+    <div class="sec-title">
+      <h2>🏠 Trouver un Logement</h2>
+      <p>Arrivée depuis Évian-les-Bains ou Thonon-les-Bains · Sans contrat de travail</p>
     </div>
+  </div>
 
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">DAYDEN VITALI</div>
-            <p style="font-size: 1.2rem; color: rgba(255,255,255,0.8); margin: 25px 0; font-style: italic;">
-                <strong>« Dans chaque moteur, il y a une âme. Mon travail est de la faire rugir. »</strong> 🔥
-            </p>
-            <div class="social-links">
-                <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
-                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
-            </div>
-            <p>&copy; 2026 Dayden Vitali - Mécanicien Expert - Los Santos RP 🏁</p>
-            <p style="margin-top: 15px;">Fait avec <i class="fas fa-heart" style="color: var(--primary);"></i> et beaucoup d'huile moteur 🛢️</p>
-            <p style="margin-top: 10px; opacity: 0.6;">🔧 « Le cambouis sous les ongles, la fierté dans le cœur » 🔧</p>
-        </div>
-    </footer>
-
-    <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-        <i class="fas fa-arrow-up"></i>
-    </div>
-
-    <script>
-        // Smooth scroll navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Animation au scroll
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // Animation des barres de compétences
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const progressBars = entry.target.querySelectorAll('.skill-progress');
-                    progressBars.forEach(bar => {
-                        const width = bar.style.width;
-                        bar.style.width = '0';
-                        setTimeout(() => {
-                            bar.style.width = width;
-                        }, 200);
-                    });
-                }
-            });
-        }, { threshold: 0.5 });
-
-        const skillsSection = document.querySelector('#skills');
-        if (skillsSection) skillObserver.observe(skillsSection);
-
-        // Effet parallax sur le header
-        let lastScrollY = 0;
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const header = document.querySelector('header');
-            if (header && scrolled < window.innerHeight) {
-                header.style.transform = `translateY(${scrolled * 0.4}px)`;
-            }
-
-            // Bouton retour en haut
-            const backToTop = document.querySelector('.back-to-top');
-            if (scrolled > 500) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
-        });
-
-        // Animation des stats au chargement
-        const statNumbers = document.querySelectorAll('.stat-number');
-        const animateStats = () => {
-            statNumbers.forEach(stat => {
-                const target = stat.textContent;
-                if (target === '∞') return;
-                
-                const numTarget = parseInt(target);
-                let current = 0;
-                const increment = numTarget / 50;
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= numTarget) {
-                        stat.textContent = target;
-                        clearInterval(timer);
-                    } else {
-                        stat.textContent = Math.floor(current) + (target.includes('+') ? '+' : '') + (target.includes('%') ? '%' : '');
-                    }
-                }, 30);
-            });
-        };
-
-        // Lancer l'animation des stats quand visible
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateStats();
-                    statsObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        const statsBanner = document.querySelector('.stats-banner');
-        if (statsBanner) statsObserver.observe(statsBanner);
-    </script>
-
-</body>
-</html> 
+  <div class="card r">
+    <div class="tag tag-blue">Ta situation géographique</div>
+    <div class="card-title">📍 Côté suisse depuis Évian / Thonon</div>
+    <p>Tu arrives côté <strong>Évian-les-Bains ou Thonon-les-Bains</strong> (Haute-Savoie). La frontière suisse juste en face débouche sur le <strong>Canton de Vaud</strong>. Les premières villes suisses accessibles :</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill,
