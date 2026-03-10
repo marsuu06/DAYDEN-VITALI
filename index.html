@@ -21,7 +21,6 @@
     --blue-light: #E8EEFF;
     --orange-light: #FFF3E0;
     --orange: #C05500;
-    --tag-h: 28px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -40,153 +39,216 @@
   .nav-brand em { color: var(--gold); font-style: normal; }
   .nav-links { display: flex; gap: 4px; }
   .nav-links a {
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 5px;
     color: rgba(255,255,255,0.6); text-decoration: none;
-    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
-    padding: 7px 12px; border-radius: 6px; transition: all 0.2s;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 7px 10px; border-radius: 6px; transition: all 0.2s;
   }
   .nav-links a:hover { background: rgba(201,153,58,0.15); color: var(--gold); }
-  .nav-num { font-size: 0.65rem; background: rgba(201,153,58,0.25); color: var(--gold); width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .nav-num { font-size: 0.65rem; background: rgba(201,153,58,0.25); color: var(--gold); width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
 
-  .hero { min-height: 100vh; background: #111; display: flex; align-items: center; padding: 58px 5% 0; position: relative; overflow: hidden; }
+  /* HERO */
+  .hero { min-height: 100vh; background: #111; display: flex; align-items: center; padding: 70px 5% 50px; position: relative; overflow: hidden; }
   .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 55%, rgba(201,153,58,0.09) 0%, transparent 55%), radial-gradient(circle at 85% 20%, rgba(208,2,27,0.06) 0%, transparent 50%); }
-  .hero-cross { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: 50vw; height: 50vw; max-width: 640px; max-height: 640px; opacity: 0.035; pointer-events: none; }
+  .hero-cross { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: 50vw; height: 50vw; max-width: 600px; max-height: 600px; opacity: 0.035; pointer-events: none; }
   .hero-cross::before, .hero-cross::after { content: ''; position: absolute; background: #fff; border-radius: 3px; }
   .hero-cross::before { width: 28%; height: 100%; left: 36%; top: 0; }
   .hero-cross::after { width: 100%; height: 28%; left: 0; top: 36%; }
-
   .hero-inner { position: relative; z-index: 2; max-width: 680px; animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) both; }
   @keyframes fadeUp { from { opacity:0; transform:translateY(38px); } to { opacity:1; transform:none; } }
-
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,153,58,0.12); border: 1px solid rgba(201,153,58,0.35); color: var(--gold); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 22px; }
-  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 700; line-height: 1; color: #fff; margin-bottom: 22px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,153,58,0.12); border: 1px solid rgba(201,153,58,0.35); color: var(--gold); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 7vw, 5.4rem); font-weight: 700; line-height: 1; color: #fff; margin-bottom: 20px; }
   .hero h1 span { color: var(--gold); display: block; }
-  .hero-desc { font-size: 1.02rem; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 520px; margin-bottom: 38px; font-weight: 300; }
+  .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 520px; margin-bottom: 32px; font-weight: 300; }
   .hero-desc strong { color: rgba(255,255,255,0.82); font-weight: 500; }
   .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .hero-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); font-size: 0.82rem; padding: 8px 16px; border-radius: 100px; transition: all 0.2s; }
+  .hero-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); font-size: 0.82rem; padding: 8px 15px; border-radius: 100px; transition: all 0.2s; }
   .hero-pill:hover { background: rgba(201,153,58,0.1); border-color: rgba(201,153,58,0.3); color: var(--gold); }
-
-  .scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.2); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.2); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; }
   .scroll-line { width: 1px; height: 35px; background: linear-gradient(to bottom, transparent, rgba(201,153,58,0.5)); animation: grow 2s ease-in-out infinite; }
-  @keyframes grow { 0%,100% { height:18px; opacity:0.3; } 50% { height:40px; opacity:0.8; } }
+  @keyframes grow { 0%,100% { height:16px; opacity:0.3; } 50% { height:38px; opacity:0.8; } }
 
+  /* LAYOUT */
   .page { max-width: 940px; margin: 0 auto; padding: 0 5%; }
-  .section { padding: 78px 0; border-bottom: 1px solid var(--border); }
+  .section { padding: 72px 0; border-bottom: 1px solid var(--border); }
   .section:last-child { border-bottom: none; }
-
-  .sec-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 46px; }
+  .sec-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 44px; }
   .sec-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700; line-height: 1; color: var(--border); flex-shrink: 0; transform: translateY(-6px); }
-  .sec-title h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 700; color: var(--ink); line-height: 1.1; margin-bottom: 4px; }
+  .sec-title h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.3rem; font-weight: 700; color: var(--ink); line-height: 1.1; margin-bottom: 4px; }
   .sec-title p { font-size: 0.86rem; color: var(--muted); }
 
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 26px 30px; margin-bottom: 18px; transition: box-shadow 0.25s, transform 0.25s; }
+  /* CARD */
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; transition: box-shadow 0.25s, transform 0.25s; }
   .card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.07); transform: translateY(-2px); }
-  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--ink); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  .card p { font-size: 0.92rem; line-height: 1.75; color: #3D3D3D; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 11px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card p { font-size: 0.91rem; line-height: 1.75; color: #3D3D3D; }
   .card p + p { margin-top: 10px; }
 
-  .tag { display: inline-block; height: 28px; line-height: 28px; padding: 0 12px; border-radius: 6px; font-size: 0.69rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 10px; }
+  /* TAGS */
+  .tag { display: inline-block; height: 27px; line-height: 27px; padding: 0 11px; border-radius: 6px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 10px; }
   .tag-gold   { background: var(--gold-light); color: #7A5500; }
   .tag-green  { background: var(--green-light); color: var(--green); }
   .tag-blue   { background: var(--blue-light); color: var(--blue); }
   .tag-orange { background: var(--orange-light); color: var(--orange); }
   .tag-red    { background: #FEECEC; color: #C0001B; }
 
-  .alert { display: flex; gap: 14px; align-items: flex-start; padding: 17px 20px; border-radius: 12px; margin: 18px 0; font-size: 0.89rem; line-height: 1.7; }
-  .alert-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 1px; }
-  .alert-text strong { display: block; font-size: 0.93rem; margin-bottom: 3px; }
+  /* ALERTS */
+  .alert { display: flex; gap: 13px; align-items: flex-start; padding: 15px 18px; border-radius: 12px; margin: 16px 0; font-size: 0.88rem; line-height: 1.7; }
+  .alert-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-text strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
   .alert-info    { background: var(--blue-light); border: 1px solid #BFCFEE; color: var(--blue); }
   .alert-success { background: var(--green-light); border: 1px solid #A8DBBA; color: var(--green); }
   .alert-warn    { background: var(--orange-light); border: 1px solid #FFCB91; color: var(--orange); }
   .alert-gold    { background: var(--gold-light); border: 1px solid #E4C97A; color: #7A5500; }
 
-  .price-box { background: linear-gradient(135deg, #1A1A1A 0%, #2C2016 100%); border-radius: 16px; padding: 30px 34px; margin: 22px 0; position: relative; overflow: hidden; }
-  .price-box::after { content: '🇨🇭'; position: absolute; right: 28px; top: 50%; transform: translateY(-50%); font-size: 5rem; opacity: 0.06; pointer-events: none; }
-  .price-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 5px; }
-  .price-box .pb-sub { font-size: 0.76rem; color: rgba(255,255,255,0.38); margin-bottom: 22px; }
-  .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 11px; }
-  .pc { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 13px 15px; }
-  .pc .pc-l { font-size: 0.67rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-  .pc .pc-v { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700; color: #fff; line-height: 1; }
-  .pc .pc-u { font-size: 0.7rem; color: rgba(255,255,255,0.38); margin-top: 3px; }
-  .price-note { font-size: 0.74rem; color: rgba(255,255,255,0.28); margin-top: 15px; line-height: 1.55; }
+  /* PRICE BOX */
+  .price-box { background: linear-gradient(135deg, #1A1A1A 0%, #2C2016 100%); border-radius: 16px; padding: 28px 30px; margin: 20px 0; position: relative; overflow: hidden; }
+  .price-box::after { content: '🇨🇭'; position: absolute; right: 26px; top: 50%; transform: translateY(-50%); font-size: 5rem; opacity: 0.06; pointer-events: none; }
+  .price-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 4px; }
+  .pb-sub { font-size: 0.75rem; color: rgba(255,255,255,0.38); margin-bottom: 20px; }
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .pc { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 14px; }
+  .pc .pc-l { font-size: 0.66rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .pc .pc-v { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1; }
+  .pc .pc-u { font-size: 0.69rem; color: rgba(255,255,255,0.38); margin-top: 3px; }
+  .price-note { font-size: 0.73rem; color: rgba(255,255,255,0.28); margin-top: 14px; line-height: 1.55; }
 
+  /* STEPS */
   .steps { display: flex; flex-direction: column; }
-  .step { display: flex; gap: 18px; padding-bottom: 26px; }
+  .step { display: flex; gap: 16px; padding-bottom: 24px; }
   .step:last-child { padding-bottom: 0; }
   .step-spine { display: flex; flex-direction: column; align-items: center; }
-  .step-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid var(--gold); }
-  .step-line { width: 2px; flex-grow: 1; background: var(--border); margin-top: 5px; min-height: 16px; }
+  .step-dot { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid var(--gold); }
+  .step-line { width: 2px; flex-grow: 1; background: var(--border); margin-top: 5px; min-height: 14px; }
   .step-body { padding-top: 4px; }
-  .step-body h4 { font-weight: 600; font-size: 0.96rem; margin-bottom: 5px; color: var(--ink); }
-  .step-body p { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+  .step-body h4 { font-weight: 600; font-size: 0.94rem; margin-bottom: 5px; color: var(--ink); }
+  .step-body p { font-size: 0.86rem; color: var(--muted); line-height: 1.65; }
 
-  .sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 11px; margin-top: 16px; }
-  .site-card { background: var(--offwhite); border: 1px solid var(--border); border-radius: 10px; padding: 14px 15px; transition: all 0.2s; }
+  /* GRILLES */
+  .sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-top: 15px; }
+  .site-card { background: var(--offwhite); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; transition: all 0.2s; }
   .site-card:hover { background: var(--gold-light); border-color: var(--gold); transform: translateY(-1px); }
   .site-card a { text-decoration: none; }
-  .sc-name { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
-  .sc-desc { font-size: 0.74rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .sc-name { font-weight: 600; font-size: 0.87rem; color: var(--ink); }
+  .sc-desc { font-size: 0.73rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
-  .sectors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 11px; margin-top: 16px; }
-  .sector { background: var(--offwhite); border: 1px solid var(--border); border-radius: 12px; padding: 16px 13px; text-align: center; transition: all 0.2s; }
+  .sectors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 15px; }
+  .sector { background: var(--offwhite); border: 1px solid var(--border); border-radius: 12px; padding: 15px 12px; text-align: center; transition: all 0.2s; }
   .sector:hover { border-color: var(--gold); background: var(--gold-light); transform: translateY(-2px); }
   .s-icon { font-size: 1.7rem; margin-bottom: 7px; display: block; }
-  .s-name { font-weight: 600; font-size: 0.82rem; color: var(--ink); }
-  .s-desc { font-size: 0.71rem; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+  .s-name { font-weight: 600; font-size: 0.81rem; color: var(--ink); }
+  .s-desc { font-size: 0.7rem; color: var(--muted); margin-top: 3px; line-height: 1.3; }
 
-  .tbl { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin-top: 14px; }
+  /* TABLEAUX */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 14px; }
   .tbl thead tr { background: var(--ink); color: #fff; }
-  .tbl thead th { padding: 11px 15px; text-align: left; font-size: 0.73rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+  .tbl thead th { padding: 11px 14px; text-align: left; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
   .tbl thead th:first-child { border-radius: 9px 0 0 0; }
   .tbl thead th:last-child { border-radius: 0 9px 0 0; }
   .tbl tbody tr { border-bottom: 1px solid var(--border); }
   .tbl tbody tr:nth-child(even) td { background: #FAFAF8; }
   .tbl tbody tr:last-child { border-bottom: none; }
-  .tbl td { padding: 11px 15px; line-height: 1.5; }
+  .tbl td { padding: 11px 14px; line-height: 1.5; }
   .tbl td:last-child { font-weight: 600; }
   .tbl tr.ttotal td { background: var(--green-light) !important; font-weight: 700; color: var(--green); }
 
+  /* 2 COL */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-  .recap-box { background: linear-gradient(135deg, #0D2B1F 0%, #1A4832 100%); border-radius: 16px; padding: 30px 34px; margin-top: 22px; }
-  .recap-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 5px; }
-  .recap-box .rb-sub { font-size: 0.76rem; color: rgba(255,255,255,0.35); margin-bottom: 20px; }
-  .recap-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.88rem; color: rgba(255,255,255,0.78); }
+  /* RECAP */
+  .recap-box { background: linear-gradient(135deg, #0D2B1F 0%, #1A4832 100%); border-radius: 16px; padding: 28px 32px; margin-top: 20px; }
+  .recap-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 4px; }
+  .rb-sub { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-bottom: 18px; }
+  .recap-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.87rem; color: rgba(255,255,255,0.78); gap: 12px; }
   .recap-row:last-child { border-bottom: none; }
-  .recap-row .rr-val { font-weight: 600; color: #fff; }
-  .recap-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); }
-  .recap-note { font-size: 0.73rem; color: rgba(255,255,255,0.28); margin-top: 14px; line-height: 1.55; }
+  .rr-val { font-weight: 600; color: #fff; white-space: nowrap; }
+  .recap-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); flex-wrap: wrap; gap: 8px; }
+  .recap-note { font-size: 0.72rem; color: rgba(255,255,255,0.28); margin-top: 14px; line-height: 1.55; }
 
-  .r { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  /* FADE IN */
+  .r { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
   .r.v { opacity: 1; transform: none; }
 
-  footer { background: var(--ink); color: rgba(255,255,255,0.35); text-align: center; padding: 46px 5%; font-size: 0.81rem; line-height: 1.8; }
-  footer .fl { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  /* FOOTER */
+  footer { background: var(--ink); color: rgba(255,255,255,0.35); text-align: center; padding: 44px 5%; font-size: 0.8rem; line-height: 1.8; }
+  footer .fl { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
   footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
   footer a:hover { color: var(--gold); }
 
-  @media (max-width: 640px) {
-    nav { padding: 0 4%; }
-    .nav-links a { padding: 5px 7px; font-size: 0.68rem; }
+  /* ══════════════════════════
+     RESPONSIVE MOBILE
+  ══════════════════════════ */
+  @media (max-width: 768px) {
+    /* Nav mobile */
+    nav { padding: 0 4%; height: 54px; }
+    .nav-brand { font-size: 1.1rem; }
+    .nav-links a { padding: 5px 7px; font-size: 0.68rem; letter-spacing: 0.04em; }
     .nav-num { display: none; }
-    .hero { padding: 80px 5% 60px; }
-    .hero h1 { font-size: 2.6rem; }
+
+    /* Hero mobile */
+    .hero { padding: 80px 4% 50px; min-height: auto; padding-bottom: 60px; }
+    .hero-cross { display: none; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero-desc { font-size: 0.92rem; }
+    .hero-pill { font-size: 0.75rem; padding: 7px 12px; }
+    .scroll-hint { display: none; }
+
+    /* Layout mobile */
     .page { padding: 0 4%; }
-    .section { padding: 56px 0; }
-    .sec-num { font-size: 3.5rem; }
-    .sec-title h2 { font-size: 1.9rem; }
-    .two-col { grid-template-columns: 1fr; }
-    .price-box { padding: 22px 20px; }
+    .section { padding: 52px 0; }
+    .sec-head { gap: 12px; margin-bottom: 32px; }
+    .sec-num { font-size: 3.2rem; transform: translateY(-4px); }
+    .sec-title h2 { font-size: 1.75rem; }
+    .sec-title p { font-size: 0.8rem; }
+
+    /* Cards mobile */
+    .card { padding: 18px 16px; margin-bottom: 14px; }
+    .card-title { font-size: 1.15rem; }
+    .card p { font-size: 0.87rem; }
+
+    /* Price box mobile */
+    .price-box { padding: 20px 18px; }
     .price-box::after { display: none; }
+    .price-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pc .pc-v { font-size: 1.35rem; }
+
+    /* Grilles mobile */
+    .sites-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sectors-grid { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .sector { padding: 12px 8px; }
+    .s-icon { font-size: 1.4rem; }
+    .s-name { font-size: 0.75rem; }
+
+    /* 2 col → 1 col mobile */
+    .two-col { grid-template-columns: 1fr; }
+
+    /* Tableaux mobile — scroll horizontal */
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+    .tbl { min-width: 480px; }
+    .tbl thead th, .tbl td { padding: 9px 11px; font-size: 0.8rem; }
+
+    /* Recap mobile */
+    .recap-box { padding: 20px 16px; }
+    .recap-row { font-size: 0.82rem; }
+    .recap-total { font-size: 1rem; }
+
+    /* Steps mobile */
+    .step { gap: 12px; padding-bottom: 20px; }
+    .step-dot { width: 30px; height: 30px; font-size: 0.85rem; }
+    .step-body h4 { font-size: 0.9rem; }
+    .step-body p { font-size: 0.82rem; }
+
+    /* Alerts mobile */
+    .alert { padding: 13px 15px; font-size: 0.84rem; gap: 11px; }
+  }
+
+  @media (max-width: 400px) {
+    .nav-links a span:not(.nav-num) { display: none; }
+    .nav-brand { font-size: 1rem; }
+    .hero h1 { font-size: 2rem; }
+    .sites-grid { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: 1fr 1fr; }
     .price-grid { grid-template-columns: 1fr 1fr; }
-    .recap-box { padding: 22px 18px; }
-    .card { padding: 18px 16px; }
-    .recap-row { flex-direction: column; align-items: flex-start; gap: 2px; }
-    .recap-total { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 1rem; }
-    .tbl { font-size: 0.78rem; }
-    .tbl td, .tbl th { padding: 9px 10px; }
   }
 </style>
 </head>
@@ -195,7 +257,7 @@
 <div id="progress-bar"></div>
 
 <nav>
-  <div class="nav-brand">🇨🇭 Rayan &nbsp;<em>× Suisse</em></div>
+  <div class="nav-brand">🇨🇭 Rayan <em>&nbsp;× Suisse</em></div>
   <div class="nav-links">
     <a href="#logement"><span class="nav-num">1</span> Logement</a>
     <a href="#travail"><span class="nav-num">2</span> Travail</a>
@@ -206,14 +268,14 @@
 <div class="hero">
   <div class="hero-cross"></div>
   <div class="hero-inner">
-    <div class="eyebrow">🇨🇭 Guide Personnel · Projet Suisse 2025 – 2026</div>
+    <div class="eyebrow">🇨🇭 Guide Personnel · Projet Suisse 2025–2026</div>
     <h1>Mon Parcours<span>en Suisse</span></h1>
     <p class="hero-desc">Ce guide a été préparé pour <strong>Rayan</strong> — arrivée depuis Évian-les-Bains ou Thonon-les-Bains. Logement temporaire sans contrat, agences de placement, secteurs qui recrutent et budget du quotidien — tout est ici.</p>
     <div class="hero-pills">
       <div class="hero-pill">🏠 Trouver un logement</div>
       <div class="hero-pill">💼 Agences de placement</div>
       <div class="hero-pill">🛒 Budget alimentation</div>
-      <div class="hero-pill">⛽ Prix essence & transport</div>
+      <div class="hero-pill">⛽ Prix essence</div>
     </div>
   </div>
   <div class="scroll-hint"><span>Défiler</span><div class="scroll-line"></div></div>
@@ -221,6 +283,7 @@
 
 <div class="page">
 
+<!-- ══ SECTION 1 — LOGEMENT ══ -->
 <section class="section" id="logement">
   <div class="sec-head r">
     <div class="sec-num">01</div>
@@ -233,5 +296,378 @@
   <div class="card r">
     <div class="tag tag-blue">Ta situation géographique</div>
     <div class="card-title">📍 Côté suisse depuis Évian / Thonon</div>
-    <p>Tu arrives côté <strong>Évian-les-Bains ou Thonon-les-Bains</strong> (Haute-Savoie). La frontière suisse juste en face débouche sur le <strong>Canton de Vaud</strong>. Les premières villes suisses accessibles :</p>
-    <div style="display:grid; grid-template-columns: repeat(auto-fill,
+    <p>Tu arrives côté <strong>Évian-les-Bains ou Thonon-les-Bains</strong>. La frontière suisse juste en face débouche sur le <strong>Canton de Vaud</strong>. Les premières villes suisses accessibles :</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:10px; margin-top:14px;">
+      <div style="background:var(--blue-light); border:1px solid #BFCFEE; border-radius:10px; padding:12px 13px;">
+        <div style="font-weight:700; font-size:0.92rem; color:var(--blue);">🏙️ Nyon</div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">20 km de la frontière. Entre Genève et Lausanne.</div>
+      </div>
+      <div style="background:var(--blue-light); border:1px solid #BFCFEE; border-radius:10px; padding:12px 13px;">
+        <div style="font-weight:700; font-size:0.92rem; color:var(--blue);">🏙️ Lausanne</div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">Grand bassin d'emploi, moins cher que Genève.</div>
+      </div>
+      <div style="background:var(--blue-light); border:1px solid #BFCFEE; border-radius:10px; padding:12px 13px;">
+        <div style="font-weight:700; font-size:0.92rem; color:var(--blue);">🏙️ Genève</div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">Très nombreux emplois mais logement très cher.</div>
+      </div>
+      <div style="background:var(--blue-light); border:1px solid #BFCFEE; border-radius:10px; padding:12px 13px;">
+        <div style="font-weight:700; font-size:0.92rem; color:var(--blue);">🏙️ Rolle / Gland</div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">Calme, moins cher, sur la ligne Genève–Lausanne.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="tag tag-orange">Point important</div>
+    <div class="card-title">⚠️ Louer sans Contrat de Travail en Suisse</div>
+    <p>En Suisse, <strong>louer un appartement classique sans contrat de travail est quasiment impossible</strong>. Les propriétaires exigent : fiche de salaire suisse, attestation de non-poursuite, pièce d'identité et 2–3 mois de caution.</p>
+    <p><strong>La solution :</strong> passer par des plateformes de location courte durée. Elles ne demandent aucun justificatif d'emploi — juste une pièce d'identité et une carte bancaire.</p>
+    <div class="alert alert-gold">
+      <div class="alert-icon">💡</div>
+      <div class="alert-text">
+        <strong>L'astuce : rester côté France pour commencer</strong>
+        Loger à Évian ou Thonon pendant 2 semaines coûte 2 à 3× moins cher qu'en Suisse. Tu traverses la frontière en journée pour déposer ton CV dans les agences. C'est la stratégie la plus économique.
+      </div>
+    </div>
+  </div>
+
+  <div class="price-box r">
+    <h3>💰 Prix Airbnb — 2 personnes · 2 semaines</h3>
+    <div class="pb-sub">Données vérifiées : Likibu.com · Airbnb.fr · mars 2026</div>
+    <div class="price-grid">
+      <div class="pc"><div class="pc-l">Genève nuit moy.</div><div class="pc-v">192€</div><div class="pc-u">studio ~45 m²</div></div>
+      <div class="pc"><div class="pc-l">Genève 2 semaines</div><div class="pc-v">~2 690€</div><div class="pc-u">14 nuits · 2 pers.</div></div>
+      <div class="pc"><div class="pc-l">Lausanne nuit moy.</div><div class="pc-v">148€</div><div class="pc-u">moins cher !</div></div>
+      <div class="pc"><div class="pc-l">Lausanne 2 semaines</div><div class="pc-v">~2 070€</div><div class="pc-u">14 nuits · 2 pers.</div></div>
+      <div class="pc"><div class="pc-l">Nyon nuit min.</div><div class="pc-v">17 CHF</div><div class="pc-u">offres les moins chères</div></div>
+      <div class="pc"><div class="pc-l">Évian (France) 2 sem.</div><div class="pc-v">~700€</div><div class="pc-u">côté français — 3× moins cher !</div></div>
+    </div>
+    <div class="price-note">⚠️ Avril = mois le plus cher à Genève (+53%). Comparer sur Cozycozy.com pour trouver le meilleur tarif toutes plateformes confondues.</div>
+  </div>
+
+  <div class="card r">
+    <div class="tag tag-green">Aucun contrat requis</div>
+    <div class="card-title">🌐 Plateformes pour ton Logement Temporaire</div>
+    <p>Toutes ces plateformes acceptent sans contrat — juste une pièce d'identité et une carte bancaire :</p>
+    <div class="sites-grid">
+      <div class="site-card"><a href="https://www.airbnb.fr" target="_blank"><div class="sc-name">🏠 Airbnb.fr</div><div class="sc-desc">Le plus populaire. Studios dès 17 CHF/nuit à Nyon.</div></a></div>
+      <div class="site-card"><a href="https://www.booking.com" target="_blank"><div class="sc-name">🏨 Booking.com</div><div class="sc-desc">Appartements et hôtels. Annulation flexible.</div></a></div>
+      <div class="site-card"><a href="https://www.cozycozy.com/fr" target="_blank"><div class="sc-name">🔍 Cozycozy</div><div class="sc-desc">Compare Airbnb + Booking + Vrbo. Trouve le moins cher.</div></a></div>
+      <div class="site-card"><a href="https://www.spotahome.com/fr" target="_blank"><div class="sc-name">🏡 Spotahome</div><div class="sc-desc">Location meublée courte durée. Sans contrat requis.</div></a></div>
+      <div class="site-card"><a href="https://www.homelike.com" target="_blank"><div class="sc-name">🛋️ Homelike</div><div class="sc-desc">Logements meublés 1 mois+. Professionnel.</div></a></div>
+      <div class="site-card"><a href="https://www.wunderflats.com" target="_blank"><div class="sc-name">🏢 Wunderflats</div><div class="sc-desc">Appartements meublés 1 à 12 mois. Flexible.</div></a></div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="card-title">📋 Comment Procéder — Étape par Étape</div>
+    <div class="steps" style="margin-top:18px;">
+      <div class="step">
+        <div class="step-spine"><div class="step-dot">1</div><div class="step-line"></div></div>
+        <div class="step-body"><h4>Avant d'arriver : réserve ton logement en ligne</h4><p>Via Airbnb ou Cozycozy, réserve un studio 7 à 14 jours. <strong>Côté France : 400–900 €</strong> pour 2 semaines à 2. <strong>Côté Suisse (Lausanne) : ~2 000–2 700 €.</strong></p></div>
+      </div>
+      <div class="step">
+        <div class="step-spine"><div class="step-dot">2</div><div class="step-line"></div></div>
+        <div class="step-body"><h4>Si tu loges en Suisse : inscription à la commune</h4><p>Obligatoire dans les 14 jours. Passeport + justificatif de logement. Gratuit et rapide.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-spine"><div class="step-dot">3</div><div class="step-line"></div></div>
+        <div class="step-body"><h4>Pendant le séjour temporaire : cherche du travail</h4><p>Rends-toi dans les agences de placement à Genève. Inscris-toi sur Jobs.ch et Jobup.ch en ligne. 2 semaines suffisent souvent pour décrocher une mission.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-spine"><div class="step-dot">4</div><div class="step-line"></div></div>
+        <div class="step-body"><h4>Une fois le contrat signé : logement fixe</h4><p>Un 1 chambre hors Genève centre : <strong>1 400–1 900 CHF/mois</strong>. Cherche sur Homegate.ch ou ImmoScout24.ch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2 — TRAVAIL ══ -->
+<section class="section" id="travail">
+  <div class="sec-head r">
+    <div class="sec-num">02</div>
+    <div class="sec-title">
+      <h2>💼 Recherche d'Emploi</h2>
+      <p>Agences de placement · Sites en ligne · Secteurs · Permis de travail</p>
+    </div>
+  </div>
+
+  <div class="alert alert-success r">
+    <div class="alert-icon">✅</div>
+    <div class="alert-text">
+      <strong>Citoyen européen = libre circulation garantie</strong>
+      Tu peux travailler en Suisse sans visa. L'agence s'occupe de ton permis de travail (Permis G frontalier ou Permis B). Gratuit pour toi — les ~65 CHF de frais sont souvent pris en charge.
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="tag tag-gold">Méthode n°1 recommandée</div>
+    <div class="card-title">🏢 Les Agences de Placement — Intérim Suisse</div>
+    <p>En Suisse, l'intérim s'appelle <strong>"agence de placement"</strong>. Plus de <strong>800 agences</strong> en Suisse, forte concentration à Genève. Tu te présentes avec ton CV et ta carte d'identité — ils s'occupent du reste. <strong>C'est la méthode la plus rapide</strong> sans réseau local.</p>
+
+    <div style="font-weight:600; font-size:0.83rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; margin:18px 0 10px;">Agences généralistes — tous secteurs</div>
+    <div class="sites-grid">
+      <div class="site-card"><a href="https://www.adecco.ch/fr-ch" target="_blank"><div class="sc-name">⚡ Adecco Suisse</div><div class="sc-desc">N°1 mondial. Bureau Genève centre. Très rapide.</div></a></div>
+      <div class="site-card"><a href="https://www.manpower.ch/fr" target="_blank"><div class="sc-name">💪 Manpower</div><div class="sc-desc">Excellente réactivité. Multi-secteurs.</div></a></div>
+      <div class="site-card"><a href="https://www.randstad.ch/fr" target="_blank"><div class="sc-name">🎯 Randstad</div><div class="sc-desc">Industrie, finance, logistique.</div></a></div>
+      <div class="site-card"><a href="https://www.actualgroup.ch" target="_blank"><div class="sc-name">🔵 Actual Group</div><div class="sc-desc">Placement fixe et temporaire. Suisse romande.</div></a></div>
+    </div>
+
+    <div style="font-weight:600; font-size:0.83rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; margin:18px 0 10px;">Agences spécialisées</div>
+    <div class="sites-grid">
+      <div class="site-card"><a href="https://www.groupelip.com/502-agence-interim-suisse-geneve" target="_blank"><div class="sc-name">🏗️ LIP Suisse</div><div class="sc-desc">BTP, logistique, transport. Carouge (GE).</div></a></div>
+      <div class="site-card"><a href="https://www.synergiesuisse.ch/nos-agences/Geneve" target="_blank"><div class="sc-name">⚡ Synergie Suisse</div><div class="sc-desc">Commerce, santé, IT, logistique.</div></a></div>
+      <div class="site-card"><a href="https://magnetic-emplois.ch" target="_blank"><div class="sc-name">🔨 Magnetic Emplois</div><div class="sc-desc">BTP, électricité, administratif. Carouge.</div></a></div>
+      <div class="site-card"><a href="https://www.samsic.ch" target="_blank"><div class="sc-name">🍽️ SAMSIC Emploi</div><div class="sc-desc">Hôtellerie, médical, commercial.</div></a></div>
+      <div class="site-card"><a href="https://www.interiman.ch" target="_blank"><div class="sc-name">🏥 Interiman</div><div class="sc-desc">Spécialiste santé. Formation incluse.</div></a></div>
+      <div class="site-card"><a href="https://ici-geneve.org/entreprises/les-meilleures-boites-dinterim-a-geneve-2025/" target="_blank"><div class="sc-name">📋 Guide GE 2025</div><div class="sc-desc">Classement complet des agences de Genève.</div></a></div>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:16px;">
+      <div class="alert-icon">🏛️</div>
+      <div class="alert-text">
+        <strong>Liste officielle des agences autorisées à Genève</strong>
+        Voir <a href="https://www.ge.ch/acceder-milliers-offres-emploi-ligne/agences-placement" target="_blank" style="color:var(--blue); font-weight:600;">ge.ch → Agences de placement</a> — mise à jour février 2026.
+      </div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="tag tag-blue">En ligne</div>
+    <div class="card-title">💻 Sites pour Chercher un Emploi en Suisse</div>
+    <div class="sites-grid">
+      <div class="site-card"><a href="https://www.jobs.ch" target="_blank"><div class="sc-name">🥇 Jobs.ch</div><div class="sc-desc">Le n°1 en Suisse. Active les alertes email.</div></a></div>
+      <div class="site-card"><a href="https://www.jobup.ch" target="_blank"><div class="sc-name">🌐 Jobup.ch</div><div class="sc-desc">Spécialisé Suisse romande. Interface française.</div></a></div>
+      <div class="site-card"><a href="https://www.indeed.ch" target="_blank"><div class="sc-name">🔍 Indeed.ch</div><div class="sc-desc">Agrégateur de toutes les offres suisses.</div></a></div>
+      <div class="site-card"><a href="https://www.linkedin.com" target="_blank"><div class="sc-name">👔 LinkedIn</div><div class="sc-desc">Profil complet. Recruteurs suisses très actifs.</div></a></div>
+      <div class="site-card"><a href="https://www.jobscout24.ch/fr" target="_blank"><div class="sc-name">🔭 JobScout24</div><div class="sc-desc">Offres Suisse romande. Alertes par secteur.</div></a></div>
+      <div class="site-card"><a href="https://www.monster.ch/fr" target="_blank"><div class="sc-name">👾 Monster.ch</div><div class="sc-desc">Multi-secteurs. Postes fixes et temporaires.</div></a></div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="tag tag-green">Marché 2025–2026</div>
+    <div class="card-title">🏭 Les Secteurs qui Recrutent le Plus</div>
+    <div class="sectors-grid">
+      <div class="sector"><span class="s-icon">🏗️</span><div class="s-name">BTP</div><div class="s-desc">Maçon, électricien, plombier</div></div>
+      <div class="sector"><span class="s-icon">📦</span><div class="s-name">Logistique</div><div class="s-desc">Cariste, chauffeur</div></div>
+      <div class="sector"><span class="s-icon">🍽️</span><div class="s-name">Hôtellerie</div><div class="s-desc">Cuisine, service, réception</div></div>
+      <div class="sector"><span class="s-icon">🏥</span><div class="s-name">Santé</div><div class="s-desc">Aide-soignant, infirmier</div></div>
+      <div class="sector"><span class="s-icon">🏭</span><div class="s-name">Industrie</div><div class="s-desc">Opérateur, technicien</div></div>
+      <div class="sector"><span class="s-icon">💊</span><div class="s-name">Pharma</div><div class="s-desc">Labo, production</div></div>
+      <div class="sector"><span class="s-icon">🏦</span><div class="s-name">Finance</div><div class="s-desc">Back office, compliance</div></div>
+      <div class="sector"><span class="s-icon">🛒</span><div class="s-name">Commerce</div><div class="s-desc">Vendeur, commercial</div></div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="tag tag-orange">Avant de postuler</div>
+    <div class="card-title">📄 CV Suisse : Ce qui Change</div>
+    <div class="two-col" style="margin-top:14px;">
+      <div style="background:var(--green-light); border:1px solid #A8DBBA; border-radius:10px; padding:15px;">
+        <div style="font-weight:700; font-size:0.86rem; color:var(--green); margin-bottom:9px;">✅ À FAIRE</div>
+        <ul style="font-size:0.84rem; color:#2D3D2D; line-height:1.85; padding-left:14px;">
+          <li>CV peut faire <strong>2 pages ou plus</strong></li>
+          <li>Indique ta <strong>nationalité</strong></li>
+          <li>Section <strong>"Références"</strong></li>
+          <li><strong>Photo</strong> professionnelle</li>
+          <li>Détaille tes entreprises</li>
+          <li>Permis de conduire</li>
+        </ul>
+      </div>
+      <div style="background:#FEECEC; border:1px solid #F5BABA; border-radius:10px; padding:15px;">
+        <div style="font-weight:700; font-size:0.86rem; color:#C0001B; margin-bottom:9px;">❌ À ÉVITER</div>
+        <ul style="font-size:0.84rem; color:#3D1A1A; line-height:1.85; padding-left:14px;">
+          <li>CV d'1 seule page</li>
+          <li>Fautes d'orthographe</li>
+          <li>Objectif trop vague</li>
+          <li>Ne pas adapter au poste</li>
+          <li>Oublier les dates précises</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="tag tag-blue">Administratif</div>
+    <div class="card-title">🪪 Permis de Travail : Frontalier G ou Résident B ?</div>
+    <div class="two-col" style="margin-top:14px;">
+      <div style="background:var(--blue-light); border:1px solid #BFCFEE; border-radius:10px; padding:16px;">
+        <div style="font-weight:700; font-size:0.95rem; color:var(--blue); margin-bottom:7px;">Permis G — Frontalier</div>
+        <div style="font-size:0.84rem; color:#2A2A3D; line-height:1.7;">Tu vis en <strong>France</strong> (Évian, Thonon…) et travailles en Suisse. <strong>Idéal pour démarrer</strong> : logement français moins cher.</div>
+      </div>
+      <div style="background:var(--green-light); border:1px solid #A8DBBA; border-radius:10px; padding:16px;">
+        <div style="font-weight:700; font-size:0.95rem; color:var(--green); margin-bottom:7px;">Permis B — Résident</div>
+        <div style="font-size:0.84rem; color:#1A3020; line-height:1.7;">Tu t'installes <strong>en Suisse</strong>. 5 ans renouvelable. Accès complet aux droits sociaux.</div>
+      </div>
+    </div>
+    <div class="alert alert-warn" style="margin-top:15px;">
+      <div class="alert-icon">📎</div>
+      <div class="alert-text">
+        <strong>Documents pour le permis — l'agence s'occupe de tout</strong>
+        Carte d'identité · 2 photos · Contrat de travail · Justificatif de domicile. Coût : <strong>~65 CHF</strong> souvent pris en charge par l'employeur.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3 — BUDGET ══ -->
+<section class="section" id="budget">
+  <div class="sec-head r">
+    <div class="sec-num">03</div>
+    <div class="sec-title">
+      <h2>🛒 Coût de la Vie</h2>
+      <p>Alimentation · Essence · Transport · Restaurants · Budget mensuel</p>
+    </div>
+  </div>
+
+  <div class="alert alert-gold r">
+    <div class="alert-icon">⚖️</div>
+    <div class="alert-text">
+      <strong>La Suisse est chère — mais les salaires sont élevés</strong>
+      Coût de la vie ~60% plus élevé qu'en France. Mais le SMIC de Genève est de <strong>24,48 CHF/heure</strong> — le plus élevé au monde. 1 CHF ≈ 1,04 €.
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="card-title">🛍️ Courses Alimentaires — Migros, Coop, Lidl, Aldi</div>
+    <p>Les deux grandes enseignes suisses sont <strong>Migros</strong> et <strong>Coop</strong>. Pour économiser : <strong>Lidl</strong> et <strong>Aldi</strong> sont présents. Un panier de 30 produits coûte entre <strong>162 CHF (Lidl)</strong> et <strong>181 CHF (Denner)</strong> selon une enquête RTS 2024.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Produit</th><th>Migros / Coop</th><th>Lidl / Aldi</th><th>France</th></tr></thead>
+        <tbody>
+          <tr><td>Pain 500 g</td><td>~2,50 CHF</td><td>~1,80 CHF</td><td>~1,20 €</td></tr>
+          <tr><td>Lait 1 L</td><td>~1,90 CHF</td><td>~1,50 CHF</td><td>~1,10 €</td></tr>
+          <tr><td>Œufs × 6</td><td>~3,80 CHF</td><td>~2,90 CHF</td><td>~1,80 €</td></tr>
+          <tr><td>Poulet 1 kg</td><td>~12 CHF</td><td>~9 CHF</td><td>~6,50 €</td></tr>
+          <tr><td>Pâtes 500 g</td><td>~2,10 CHF</td><td>~0,90 CHF</td><td>~1,00 €</td></tr>
+          <tr><td>Tomates 1 kg</td><td>~3,50 CHF</td><td>~2,50 CHF</td><td>~2,00 €</td></tr>
+          <tr><td>Eau 1,5 L</td><td>~1,00 CHF</td><td>~0,60 CHF</td><td>~0,45 €</td></tr>
+          <tr><td>Bière 33 cl</td><td>~1,90 CHF</td><td>~1,40 CHF</td><td>~0,90 €</td></tr>
+          <tr class="ttotal"><td>Budget / mois (2 pers.)</td><td>550–750 CHF</td><td>400–550 CHF</td><td>300–400 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-success" style="margin-top:15px;">
+      <div class="alert-icon">🛒</div>
+      <div class="alert-text">
+        <strong>Astuce frontalière : courses côté France !</strong>
+        30% des Romands frontaliers font leurs courses en France. Économie de 35 à 41% sur un panier standard. Évian, Thonon et Annemasse ont de grands supermarchés juste de l'autre côté.
+      </div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="card-title">⛽ Prix de l'Essence — Mars 2026</div>
+    <p>L'essence en Suisse est légèrement <strong>moins chère qu'en France</strong>. Le diesel est à <strong>1,743 CHF/litre</strong> (données officielles ASTAG, fév. 2026). Des hausses sont attendues en mars 2026.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Carburant</th><th>Suisse (CHF/L)</th><th>France (€/L)</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>SP95</td><td><strong>~1,73 CHF</strong></td><td>~1,75 €</td><td>Comparable</td></tr>
+          <tr><td>Diesel</td><td><strong>1,743 CHF</strong></td><td>~1,65 €</td><td>Légèrement plus cher</td></tr>
+          <tr><td>SP95 (hausse mars)</td><td>~1,90 CHF</td><td>—</td><td>📈 En hausse</td></tr>
+          <tr class="ttotal"><td>Vignette autoroute/an</td><td><strong>40 CHF</strong></td><td>Péages variables</td><td>✅ Très avantageux</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-info" style="margin-top:15px;">
+      <div class="alert-icon">📱</div>
+      <div class="alert-text">
+        <strong>App pour la station la moins chère</strong>
+        Utilise l'app <strong>TCS</strong> ou <a href="https://www.tcs.ch/fr/camping-voyages/informations-touristiques/bon-a-savoir/peages-frais/prix-essence-suisse.php" target="_blank" style="color:var(--blue); font-weight:600;">tcs.ch/carburant</a> — carte interactive en temps réel.
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col r" style="margin-bottom:16px;">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title">🚌 Transports</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Trajet</th><th>Prix</th></tr></thead>
+          <tbody>
+            <tr><td>Ticket bus/tram GE</td><td>~3,00 CHF</td></tr>
+            <tr><td>Abonnement mensuel GE</td><td>70–100 CHF</td></tr>
+            <tr><td>GE → Lausanne (train)</td><td>~25 CHF</td></tr>
+            <tr><td>Demi-tarif CFF/an</td><td>~185 CHF</td></tr>
+            <tr><td>Uber au km</td><td>~3 CHF</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title">🍽️ Restaurants</div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Poste</th><th>Prix</th></tr></thead>
+          <tbody>
+            <tr><td>Café / expresso</td><td>3,50–5 CHF</td></tr>
+            <tr><td>Menu du jour</td><td>22–38 CHF</td></tr>
+            <tr><td>Fast-food</td><td>15–20 CHF</td></tr>
+            <tr><td>Bière en terrasse</td><td>5–8 CHF</td></tr>
+            <tr><td>Resto (2 pers.)</td><td>80–120 CHF</td></tr>
+            <tr><td>Cinéma (1 place)</td><td>18–20 CHF</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="recap-box r">
+    <h3>📊 Budget mensuel estimé — 2 personnes en Suisse romande</h3>
+    <div class="rb-sub">Estimation réaliste hors Genève centre · Données mars 2026</div>
+    <div class="recap-row"><span>🏠 Loyer — 1 chambre hors centre</span><span class="rr-val">1 400–1 900 CHF</span></div>
+    <div class="recap-row"><span>🛒 Alimentation — 2 personnes</span><span class="rr-val">550–750 CHF</span></div>
+    <div class="recap-row"><span>⚡ Charges — électricité, eau, internet</span><span class="rr-val">150–250 CHF</span></div>
+    <div class="recap-row"><span>🚗 Transport</span><span class="rr-val">150–300 CHF</span></div>
+    <div class="recap-row"><span>🏥 Assurance maladie LAMal × 2</span><span class="rr-val">600–900 CHF</span></div>
+    <div class="recap-row"><span>📱 Téléphone × 2</span><span class="rr-val">60–90 CHF</span></div>
+    <div class="recap-row"><span>🍽️ Restaurants / loisirs</span><span class="rr-val">250–450 CHF</span></div>
+    <div class="recap-total"><span>💰 TOTAL (2 personnes)</span><span>3 160 – 4 640 CHF/mois</span></div>
+    <div class="recap-note">⚠️ L'assurance maladie LAMal est obligatoire pour tout résident en Suisse. En tant que frontalier, tu peux garder la Sécu française — choix irrévocable, bien réfléchir. Faire les courses côté France = économie de 200–300 CHF/mois.</div>
+  </div>
+
+  <div class="card r" style="border:2px solid var(--gold); background:var(--gold-light); margin-top:20px;">
+    <div class="card-title" style="color:#7A5500;">✅ Récapitulatif de tes Priorités, Rayan</div>
+    <div class="steps" style="margin-top:16px;">
+      <div class="step">
+        <div class="step-spine"><div class="step-dot" style="background:var(--gold);color:var(--ink);">🏠</div><div class="step-line"></div></div>
+        <div class="step-body"><h4>LOGEMENT — Airbnb côté France pour commencer</h4><p>Évian ou Thonon : 400–900 € pour 2 semaines à 2. Côté Suisse : Lausanne moins chère que Genève (148 €/nuit vs 192 €). Compare sur Cozycozy.com.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-spine"><div class="step-dot" style="background:var(--gold);color:var(--ink);">💼</div><div class="step-line"></div></div>
+        <div class="step-body"><h4>TRAVAIL — Agences de placement à Genève</h4><p>Va voir <strong>Adecco, Manpower ou LIP Suisse</strong> avec ton CV format suisse. Inscris-toi sur <strong>Jobs.ch</strong> et <strong>Jobup.ch</strong> en parallèle.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-spine"><div class="step-dot" style="background:var(--gold);color:var(--ink);">🛒</div><div class="step-line"></div></div>
+        <div class="step-body"><h4>BUDGET — Courses côté France, Lidl/Aldi en Suisse</h4><p>Économise 30–40% sur l'alimentation. Préfère Lidl/Aldi pour les produits du quotidien. Budget à 2 : <strong>3 200–4 600 CHF/mois</strong>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="fl">Rayan × Suisse 🇨🇭</div>
+  <p>Guide personnel · Région Évian / Thonon / Genève / Lausanne</p>
+  <p style="margin-top:6px;">
+    Sources : <a href="https://www.likibu.com" target="_blank">Likibu.com</a> · <a href="https://www.ge.ch" target="_blank">ge.ch</a> · <a href="https://ici-geneve.org" target="_blank">ici-geneve.org</a> · <a href="https://www.astag.ch" target="_blank">ASTAG</a> · <a href="https://www.tcs.ch" target="_blank">TCS</a> · <a href="https://www.rts.ch" target="_blank">RTS</a>
+  </p>
+  <p style="margin-top:8px; font-size:0.72rem; color:rgba(255,255,255,0.18);">Données mars 2026 · Prix indicatifs</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const st = document.documentElement.scrollTop;
+    const dh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progress-bar').style.width = (dh > 0 ? (st/dh)*100 : 0) + '%';
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('v'), i * 55); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
